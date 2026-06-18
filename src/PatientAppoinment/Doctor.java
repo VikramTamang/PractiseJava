@@ -7,7 +7,7 @@ public class Doctor extends Person {
     protected String specialization;
     protected String availabeTime;
 
-    public Doctor(int id, int age, String name, int phoneNum, String specialization, String availabeTime){
+    public Doctor(String id, int age, String name, String phoneNum, String specialization, String availabeTime){
         super(id,name, age, phoneNum);
         this.specialization = specialization;
         this.availabeTime = availabeTime;
@@ -28,6 +28,6 @@ public class Doctor extends Person {
 
     @Override
     public String toString(){
-        return super.toString() + String.format(" | Specialization:   |  Availabe Time: ", specialization, availabeTime);
+        return ("Dr.Name: "+name+ " | Specialization: " +specialization+ "   |  Availabe Time: " +availabeTime);
     }
 }

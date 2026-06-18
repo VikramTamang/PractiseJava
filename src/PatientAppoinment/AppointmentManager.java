@@ -1,13 +1,12 @@
 package PatientAppoinment;
-import javax.print.Doc;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class AppointmentManager {
 
-    protected HashMap<Integer, Patient> patients;
-    protected HashMap<Integer, Doctor> doctors;
-    protected HashMap<Integer, Appointment> appointments;
+    protected HashMap<String, Patient> patients;
+    protected HashMap<String, Doctor> doctors;
+    protected HashMap<String, Appointment> appointments;
 
     protected ArrayList<Appointment> appointmentsList;
 
@@ -21,7 +20,7 @@ public class AppointmentManager {
     }
 
     //Patients
-    public void addPatient(int id, String name, int age, int phoneNum, String blood)
+    public void addPatient(String id,  int age, String  name, String phoneNum, String bloodGroup)
             throws Invalidappointmentexception {
 
         // Exception handling: duplicate ID check
@@ -32,7 +31,7 @@ public class AppointmentManager {
             throw new Invalidappointmentexception("Invalid age: " + age + ". Must be between 1 and 120.");
         }
 
-        Patient patient = new Patient(id, age, name, phoneNum, blood);
+        Patient patient = new Patient(id, age, name, phoneNum, bloodGroup);
         patients.put(id, patient);  // HashMap: store patient
         System.out.println("\n Patient registered successfully!");
         System.out.println("  " + patient);
@@ -50,7 +49,7 @@ public class AppointmentManager {
             System.out.println(" " +p);
         }
     }
-    public Patient getPatients(int id)
+    public Patient getPatients(String id)
         throws PatientnotFoundException {
         if (!patients.containsKey(id)) {
             throw  new PatientnotFoundException("Patients with this ID" + id + "not found.");
@@ -59,7 +58,7 @@ public class AppointmentManager {
     }
 
     //Doctor
-    public void addDoctor(int id, int age, String name, int phoneNum, String specialization, String availabeTime )
+    public void addDoctor(String id, int age, String name, String phoneNum, String specialization, String availabeTime )
         throws DoctornotFoundException{
             if(doctors.containsKey(id)){
                 throw new DoctornotFoundException("No doctor of this " +id+ "found of this Id" );
@@ -78,11 +77,11 @@ public class AppointmentManager {
             System.out.println("All the Doctor list we've ");
 
         for (Doctor doc : doctors.values()){
-            System.out.println("" +doc);
+            System.out.println(" " +doc);
         }
-        }
+    }
 
-        public Doctor getDoctors(int id)
+        public Doctor getDoctors(String id)
         throws DoctornotFoundException {
             if (!doctors.containsKey(id)) {
                 throw new DoctornotFoundException("Patients with this ID" + id + "not found.");
@@ -91,7 +90,7 @@ public class AppointmentManager {
         }
 
         //Appointment
-        public void bookAppointment( int appointmentId, int patientId, int doctorId, int date, int timeSlot, String status)
+        public void bookAppointment(  String patientId, String doctorId, String date, String timeSlot, String status)
                 throws Invalidappointmentexception, PatientnotFoundException, DoctornotFoundException {
 
             // Exception: validate patient and doctor exist (throws if not)
@@ -116,7 +115,7 @@ public class AppointmentManager {
                         "Invalid date format: '" + date + "'. Use DD-MM-YYYY.");
             }
 
-            int appointmentId = " " + String.format("%03d", appointmentCounter++);
+            String appointmentId = "A" + String.format("%03d", appointmentCounter++);
             Appointment appt = new Appointment(appointmentId, patientId, doctorId, date, timeSlot, status);
 
             appointments.put(appointmentId, appt);   // HashMap: store by ID
@@ -129,7 +128,7 @@ public class AppointmentManager {
             System.out.println("  Appt ID  : " + appointmentId);
         }
 
-    public void cancelAppointment(int appointmentId) throws Invalidappointmentexception {
+    public void cancelAppointment(String appointmentId) throws Invalidappointmentexception {
         // HashMap: fast lookup by appointment ID
         if (!appointments.containsKey(appointmentId)) {
             throw new Invalidappointmentexception(
@@ -144,7 +143,7 @@ public class AppointmentManager {
         }
 
         appt.setStatus("Cancelled");
-        System.out.println("\n✔ Appointment " + appointmentId + " has been cancelled.");
+        System.out.println("\nAppointment " + appointmentId + " has been cancelled.");
     }
 
     public void viewAllAppointments() {
@@ -157,13 +156,12 @@ public class AppointmentManager {
         for (Appointment a : appointmentsList) {
             System.out.println("  " + a);
         }
-        System.out.println("======================================");
     }
 
     public void viewAppointmentsByPatient(String patientId)
             throws PatientnotFoundException {
 
-        getPatient(patientId); // throws if not found
+        getPatients(patientId); // throws if not found
 
         System.out.println("\n===== APPOINTMENTS FOR PATIENT: " + patientId + " =====");
         boolean found = false;
@@ -177,12 +175,12 @@ public class AppointmentManager {
         if (!found) System.out.println("  No appointments found for this patient.");
     }
 
-    public void viewAppointmentsByDoctor(int doctorId)
+    public void viewAppointmentsByDoctor(String doctorId)
             throws DoctornotFoundException {
 
-        Doctor doc = getDoctors( doctorId); // throws if not found
+        Doctor doc = getDoctors(doctorId); // throws if not found
 
-        System.out.println("\n===== SCHEDULE FOR Dr. " + doc.getName() + " =====");
+        System.out.println("\n SCHEDULE FOR Dr. " + doc.getName() );
         boolean found = false;
         for (Appointment a : appointmentsList) {
             if (a.getDoctorId().equals(doctorId) && a.getStatus().equals("Scheduled")) {
@@ -193,7 +191,7 @@ public class AppointmentManager {
         if (!found) System.out.println("  No scheduled appointments.");
     }
 
-    public void markCompleted(int appointmentId) throws Invalidappointmentexception {
+    public void markCompleted(String appointmentId) throws Invalidappointmentexception {
         if (!appointments.containsKey(appointmentId)) {
             throw new Invalidappointmentexception(
                     "Appointment ID '" + appointmentId + "' does not exist.");
@@ -204,21 +202,7 @@ public class AppointmentManager {
                     "Cannot mark as completed. Status is already: " + appt.getStatus());
         }
         appt.setStatus("Completed");
-        System.out.println("\n✔ Appointment " + appointmentId + " marked as Completed.");
-    }
-
-    //  SAMPLE DATA
-    private void loadSampleData() {
-        try {
-            // Add sample doctors
-
-            // Add sample patients
-
-            // Book sample appointments
-
-        } catch (Exception e) {
-            System.out.println("Sample data error: " + e.getMessage());
-        }
+        System.out.println("\n Appointment " + appointmentId + " marked as Completed.");
     }
 }
 

@@ -4,7 +4,7 @@ package PatientAppoinment;
 
      protected String bloodGroup;
 
-    public Patient(int id , int age, String name , int phoneNum, String bloodGroup) {
+    public Patient(String id , int age, String name , String phoneNum, String bloodGroup) {
         super(id, name, age, phoneNum);
         this.bloodGroup = bloodGroup;
     }
@@ -20,6 +20,6 @@ package PatientAppoinment;
 
     @Override
      public String toString(){
-        return super.toString() + String.format("| Blood Group :   |  Role:   | ", bloodGroup, getRole());
+        return  ("Patient ID: "+id+ " | Name: "+name+" | Blood Group :  " +bloodGroup+ " |  Role:   "  + getRole());
     }
 }

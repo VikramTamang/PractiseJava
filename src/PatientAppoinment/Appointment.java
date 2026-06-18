@@ -3,14 +3,14 @@ package PatientAppoinment;
 import java.util.Stack;
 
 public class Appointment {
-    protected int appointmentId;
-    protected  int patientId;
-    protected  int doctorId;
-    protected int date;
-    protected int timeSlot;
+    protected String appointmentId;
+    protected  String patientId;
+    protected  String doctorId;
+    protected String date;
+    protected String timeSlot;
     protected String status;
 
-    public Appointment( int appointmentId, int patientId, int doctorId, int date, int timeSlot, String status){
+    public Appointment( String appointmentId, String patientId, String doctorId, String date, String timeSlot, String status){
         this.appointmentId = appointmentId;
         this.doctorId = doctorId;
         this. patientId = patientId;
@@ -19,23 +19,23 @@ public class Appointment {
         this.status = status;
     }
 
-    public int getAppointmentId(){
+    public String getAppointmentId(){
         return appointmentId;
     }
 
-    public int getPatientId(){
+    public String getPatientId(){
         return patientId;
     }
 
-    public int getDoctorId(){
+    public String getDoctorId(){
      return doctorId;
     }
 
-    public int getDate(){
+    public String getDate(){
         return date;
     }
 
-    public int getTimeSlot(){
+    public String getTimeSlot(){
         return timeSlot;
     }
 
@@ -45,6 +45,10 @@ public class Appointment {
 
     @Override
     public String toString(){
-        return String.format("Appointment Id:   |  Patient Id:  |  Doctor Id :  |  Date :  |  Time Slot:  |  Status:   ", appointmentId, patientId, doctorId, date, timeSlot, status);
+        return String.format("Appointment Id:  " +appointmentId+ " | Patient Id: "+patientId+ " | Doctor Id :  "+doctorId+" | Date :  "+date+" | Time Slot:  "+timeSlot+" | Status:   " +status);
+    }
+
+    public void setStatus(String newStatus){
+        this.status = newStatus;
     }
 }

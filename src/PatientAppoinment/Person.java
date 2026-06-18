@@ -1,12 +1,12 @@
 package PatientAppoinment;
 
 public abstract class Person {
-    protected int id;
+    protected String id;
     protected String name;
     protected int age;
-    protected int phoneNum;
+    protected String phoneNum;
 
-    public Person(int id, String name, int age, int phoneNum){
+    public Person(String id, String name, int  age, String phoneNum){
         this.id = id;
         this.name = name;
         this.age = age;
@@ -17,13 +17,13 @@ public abstract class Person {
         return name;
     }
 
-    public int getId(){
+    public String getId(){
         return id;
     }
     public int getAge(){
         return age;
     }
-    public  int getPhoneNum(){
+    public  String getPhoneNum(){
         return phoneNum;
     }
 
@@ -31,6 +31,6 @@ public abstract class Person {
 
     @Override
     public String toString(){
-        return String.format("ID: | Name: | Age : | Phone Number : ", id, name , age, phoneNum);
+        return ("ID:  |"+ id+" Name:   |" +name+ " Age:   |"+age+ " Phone Number :   " + phoneNum);
     }
 }
